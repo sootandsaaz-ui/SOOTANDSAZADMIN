@@ -13,8 +13,8 @@
   --warn: #b7791f;
   --bad: #b3261e;
   --radius: 14px;
-  --serif: var(--font-display), "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: var(--font-body), "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gutter: clamp(16px, 4vw, 32px);
   --shadow: 0 14px 34px rgba(14, 42, 31, 0.1);
 }
@@ -919,3 +919,57 @@ a.stat:hover { transform: translateY(-2px); }
 .collection-tabs a.is-active { background: var(--maroon); color: #fff; }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 .collection-tabs a:hover { text-decoration: none; }
+
+/* Password box with a show/hide button */
+.password-box { position: relative; display: block; }
+.password-box input { padding-right: 48px !important; }
+.password-box input::-ms-reveal { display: none; }
+.password-box button { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 999px; background: none; color: var(--muted); cursor: pointer; }
+.password-box button:hover { color: var(--maroon); }
+
+/* Loading: gold line while a page opens, and grey shapes where content will appear */
+.nav-progress { position: fixed; z-index: 1000; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, var(--gold), #e3c47e); transform-origin: left; animation: navProgress 8s cubic-bezier(0.08, 0.8, 0.2, 1) both; pointer-events: none; }
+@keyframes navProgress { from { transform: scaleX(0.04); } to { transform: scaleX(0.94); } }
+.skel { border-radius: 10px; background: linear-gradient(100deg, #ece7d9 35%, #f7f3e9 50%, #ece7d9 65%) 0 0 / 250% 100%; animation: skel 1.3s linear infinite; }
+@keyframes skel { from { background-position: 100% 0; } to { background-position: -25% 0; } }
+.skel-title { height: 38px; width: min(280px, 70%); margin: 8px 0 24px; }
+.skel-line { height: 15px; margin: 12px 0; }
+.skel-line.short { width: 45%; }
+.skel-block { height: 170px; margin: 20px 0; border-radius: 16px; }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
+.skel-stat { height: 108px; border-radius: 16px; }
+.skel-row { height: 34px; margin: 12px 0; }
+.password-box { width: 100%; }
+
+/* Dropdowns */
+.select { position: relative; display: block; min-width: 0; width: 100%; }
+.select-btn { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); text-align: left; font-weight: 400; cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
+.select-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.select-btn svg { flex: none; color: var(--maroon); transition: rotate 0.2s; }
+.select-btn:hover { border-color: #b9c9bd; }
+.select-btn:focus-visible, .select-btn[aria-expanded="true"] { outline: 0; border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(23, 61, 46, 0.12); }
+.select-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.select-btn.is-empty { color: var(--muted); }
+.select-small { width: 84px; }
+.select-small .select-btn { padding: 6px 10px; border-radius: 8px; }
+/* Carries the choice in forms, and lets the browser say "please fill in this field". */
+.form input.select-value { position: absolute; inset: auto 0 0 0; width: 100%; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.select-list { position: fixed; z-index: 60; margin: 0; padding: 6px; list-style: none; overflow-y: auto; overscroll-behavior: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px rgba(14, 42, 31, 0.16); animation: menuIn 0.18s var(--ease); scrollbar-width: thin; }
+.select-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 12px; border-radius: 8px; font-size: 0.92rem; font-weight: 400; color: var(--ink); cursor: pointer; }
+.select-list li.is-at { background: var(--sand); }
+.select-list li[aria-selected="true"] { color: var(--maroon); font-weight: 600; }
+.select-list svg { flex: none; }
+
+/* Messages to the customer */
+.messages { margin-bottom: 16px; }
+.messages li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.messages li > span { display: grid; }
+
+/* Phones: keep pages inside the screen (the menu scrolls sideways on its own). */
+@media (max-width: 860px) {
+  .admin { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .admin-nav { flex-wrap: nowrap; min-width: 0; }
+  .admin-nav nav { min-width: 0; }
+  .admin-nav form { flex: none; }
+  .two-col { grid-template-columns: minmax(0, 1fr); }
+}

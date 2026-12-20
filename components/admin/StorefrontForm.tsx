@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Banner, Reel, SiteSettings } from "@/lib/types";
 import MediaField from "./MediaField";
+import Select from "./Select";
 
 const BLANK_REEL: Reel = { title: "", caption: "", video: "", poster: "", href: "/products", cta: "Shop now" };
 const BLANK_BANNER: Banner = { image: "", mobileImage: "", eyebrow: "", title: "", text: "", href: "/products", cta: "Shop now" };
@@ -125,14 +126,11 @@ export default function StorefrontForm({ initial, linkOptions }: { initial: Site
                 </label>
                 <label>
                   Button links to
-                  <select value={linkOptions.some((o) => o.href === b.href) ? b.href : "__custom"} onChange={(e) => e.target.value !== "__custom" && banner(i, { href: e.target.value })}>
-                    {linkOptions.map((o) => (
-                      <option key={o.href} value={o.href}>
-                        {o.label}
-                      </option>
-                    ))}
-                    {!linkOptions.some((o) => o.href === b.href) && <option value="__custom">{b.href}</option>}
-                  </select>
+                  <Select
+                    value={b.href}
+                    onChange={(v) => banner(i, { href: v })}
+                    options={[...linkOptions.map((o) => ({ value: o.href, label: o.label })), ...(linkOptions.some((o) => o.href === b.href) ? [] : [{ value: b.href, label: b.href }])]}
+                  />
                 </label>
                 <label>
                   Button text

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import MediaField from "./MediaField";
+import Select from "./Select";
 
 interface Row {
   id?: string;
@@ -78,13 +79,7 @@ export default function CategoriesEditor({ initial }: { initial: Row[] }) {
                     </label>
                     <label>
                       Collection
-                      <select value={r.collection} onChange={(e) => patch(i, { collection: e.target.value })}>
-                        {GROUPS.map((x) => (
-                          <option key={x.key} value={x.key}>
-                            {x.label}
-                          </option>
-                        ))}
-                      </select>
+                      <Select value={r.collection} onChange={(v) => patch(i, { collection: v })} options={GROUPS.map((x) => ({ value: x.key, label: x.label }))} />
                     </label>
                     <label className="check">
                       <input type="checkbox" checked={r.active} onChange={(e) => patch(i, { active: e.target.checked })} /> Show in shop

@@ -6,14 +6,14 @@ import { NEXT_STATUS, type OrderStatus } from "@/lib/constants";
 
 const LABEL: Partial<Record<OrderStatus, string>> = {
   paid: "✓ Payment received",
-  processing: "Mark as packing",
+  processing: "Mark as packed",
   shipped: "Mark as shipped",
   delivered: "Mark as delivered",
   cancelled: "Cancel order",
 };
 
 /** Buttons for the next allowed steps of an order (paid → processing → shipped → delivered, or cancel). */
-export default function OrderStatusControl({ id, status, directPayment }: { id: string; status: OrderStatus; directPayment?: boolean }) {
+export default function OrderStatusControl({ id, status, directPayment, offline }: { id: string; status: OrderStatus; directPayment?: boolean; offline?: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -41,6 +41,9 @@ export default function OrderStatusControl({ id, status, directPayment }: { id: 
     else setError((await res.json().catch(() => ({}))).error ?? "Couldn't update the order");
   };
 
+  // Website customers get an email (and WhatsApp, if set up) at each of these steps.
+  const tells = !offline && next.some((s) => s === "processing" || s === "shipped" || s === "delivered");
+
   if (!next.length) return <p className="muted small">No further steps for a {status} order.</p>;
 
   return (
@@ -52,6 +55,7 @@ export default function OrderStatusControl({ id, status, directPayment }: { id: 
           </button>
         ))}
       </div>
+      {tells && <p className="muted small">The customer is told automatically.</p>}
       {error && <p className="error small">{error}</p>}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Select from "./Select";
 
 export interface CouponRow {
   id: string;
@@ -74,10 +75,15 @@ export default function CouponsManager({ initial }: { initial: CouponRow[] }) {
             <label>
               Discount
               <div className="row nowrap">
-                <select value={editing.type} onChange={(e) => set({ type: e.target.value as "percent" | "flat" })}>
-                  <option value="percent">% off</option>
-                  <option value="flat">₹ off</option>
-                </select>
+                <Select
+                  aria-label="Discount type"
+                  value={editing.type}
+                  onChange={(v) => set({ type: v as "percent" | "flat" })}
+                  options={[
+                    { value: "percent", label: "% off" },
+                    { value: "flat", label: "₹ off" },
+                  ]}
+                />
                 <input type="number" min={1} max={editing.type === "percent" ? 90 : undefined} value={editing.value} onChange={(e) => set({ value: Number(e.target.value) })} required />
               </div>
             </label>

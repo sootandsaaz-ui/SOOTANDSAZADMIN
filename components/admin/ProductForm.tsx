@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import ImagesField from "./ImagesField";
+import Select from "./Select";
 
 export interface ProductFormValues {
   id?: string;
@@ -92,16 +93,13 @@ export default function ProductForm({ initial, categories = [] }: { initial?: Pr
           <a href="/admin/categories" target="_blank" className="muted small">
             (manage)
           </a>
-          <select name="category" defaultValue={v.category} required>
-            <option value="" disabled>
-              Choose a category…
-            </option>
-            {[...new Set([...categories, ...(v.category ? [v.category] : [])])].map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+          <Select
+            name="category"
+            defaultValue={v.category}
+            required
+            placeholder="Choose a category…"
+            options={[...new Set([...categories, ...(v.category ? [v.category] : [])])].map((c) => ({ value: c, label: c }))}
+          />
         </label>
         <label>
           Price (₹)

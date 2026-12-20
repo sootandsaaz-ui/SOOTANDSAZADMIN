@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import NavProgress from "@/components/admin/NavProgress";
 import { FRONTEND_URL, isSignedIn } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
@@ -8,6 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   if (!(await isSignedIn())) redirect("/admin/login");
   return (
     <div className="admin">
+      <NavProgress />
       <aside className="admin-nav">
         <Link href="/admin" className="logo small">
           Soot <span>&amp;</span> Saaz

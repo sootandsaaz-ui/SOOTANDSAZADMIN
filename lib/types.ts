@@ -60,6 +60,13 @@ export interface OrderItem {
   image?: string;
 }
 
+/** Was a message to the customer sent? Each is "sent", "failed" or "off" (not set up). */
+export interface Message {
+  email?: string;
+  whatsapp?: string;
+  at?: string;
+}
+
 export interface Order {
   _id: string;
   orderNumber: string;
@@ -75,7 +82,8 @@ export interface Order {
   paymentMethod?: string;
   payment?: { razorpayOrderId?: string; razorpayPaymentId?: string };
   paidAt?: string;
-  confirmation?: { email?: string; whatsapp?: string; at?: string };
+  confirmation?: Message;
+  updates?: { processing?: Message; shipped?: Message; delivered?: Message };
   note?: string;
   createdAt: string;
 }

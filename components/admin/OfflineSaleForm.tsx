@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Select from "./Select";
 
 export interface SaleProduct {
   id: string;
@@ -151,12 +152,7 @@ export default function OfflineSaleForm({ products }: { products: SaleProduct[] 
                     </td>
                     <td>
                       {p.sizes.length ? (
-                        <select value={l.size} onChange={(e) => patch(i, { size: e.target.value })}>
-                          <option value="">—</option>
-                          {p.sizes.map((s) => (
-                            <option key={s}>{s}</option>
-                          ))}
-                        </select>
+                        <Select small aria-label={`Size of ${p.name}`} value={l.size} onChange={(v) => patch(i, { size: v })} options={[{ value: "", label: "—" }, ...p.sizes.map((s) => ({ value: s, label: s }))]} />
                       ) : (
                         <span className="muted">Free</span>
                       )}
@@ -191,12 +187,16 @@ export default function OfflineSaleForm({ products }: { products: SaleProduct[] 
         </label>
         <label>
           Paid by
-          <select value={method} onChange={(e) => setMethod(e.target.value)}>
-            <option value="cash">Cash</option>
-            <option value="upi">UPI</option>
-            <option value="card">Card</option>
-            <option value="other">Other</option>
-          </select>
+          <Select
+            value={method}
+            onChange={setMethod}
+            options={[
+              { value: "cash", label: "Cash" },
+              { value: "upi", label: "UPI" },
+              { value: "card", label: "Card" },
+              { value: "other", label: "Other" },
+            ]}
+          />
         </label>
         <label>
           Customer name <span className="muted small">(optional)</span>

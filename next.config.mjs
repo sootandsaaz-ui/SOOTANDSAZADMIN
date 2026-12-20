@@ -4,6 +4,9 @@ const FRONTEND = (process.env.FRONTEND_URL ?? "http://localhost:3000").replace(/
 
 const nextConfig = {
   reactStrictMode: true,
+  async headers() {
+    return [{ source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   async redirects() {
     return [{ source: "/", destination: "/admin", permanent: false }];
   },
