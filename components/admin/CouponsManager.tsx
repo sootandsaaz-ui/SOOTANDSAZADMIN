@@ -23,7 +23,7 @@ const EMPTY: Omit<CouponRow, "id" | "used"> = { code: "", type: "percent", value
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 function status(c: CouponRow) {
-  const now = new Date().toISOString().slice(0, 10);
+  const now = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
   if (!c.active) return { t: "Off", cls: "status-cancelled" };
   if (c.expiresAt && c.expiresAt < now) return { t: "Expired", cls: "status-cancelled" };
   if (c.startsAt && c.startsAt > now) return { t: "Scheduled", cls: "status-pending" };
