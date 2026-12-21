@@ -137,7 +137,7 @@ export default async function AdminOrderPage({ params }: { params: Promise<{ id:
             )}
             {o.payment?.razorpayPaymentId && <p className="muted small">Razorpay payment: {o.payment.razorpayPaymentId}</p>}
           </section>
-          {!offline && steps.length > 0 && <OrderMessages id={o._id} steps={steps} whatsappLink={whatsappLink} />}
+          {!offline && steps.length > 0 && <OrderMessages id={o._id} steps={steps} alert={o.alert} whatsappLink={whatsappLink} />}
         </aside>
       </div>
     </>

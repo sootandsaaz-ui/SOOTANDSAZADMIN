@@ -83,6 +83,8 @@ export interface Order {
   payment?: { razorpayOrderId?: string; razorpayPaymentId?: string };
   paidAt?: string;
   confirmation?: Message;
+  /** The shop's own new-order email. */
+  alert?: { email?: string; to?: string; at?: string };
   updates?: { processing?: Message; shipped?: Message; delivered?: Message };
   note?: string;
   createdAt: string;
