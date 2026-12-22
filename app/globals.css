@@ -973,3 +973,16 @@ a.stat:hover { transform: translateY(-2px); }
   .admin-nav form { flex: none; }
   .two-col { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Blog editor */
+.post-form { max-width: 860px; }
+.post-form > .card-box { margin-bottom: 0; }
+.post-parts-title { margin: 14px 0 0; }
+.post-part { display: grid; gap: 14px; }
+.post-part-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.post-add { justify-self: start; }
+.post-actions { margin-top: 6px; }
+
+/* Blog parts: every photo is equal, so no "main photo" marking */
+.post-part .main-tag, .post-part .make-main { display: none; }
+.post-part .thumbs-grid li.is-main { outline: none; border-color: var(--line); }

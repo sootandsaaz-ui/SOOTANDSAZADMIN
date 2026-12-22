@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { uploadMedia } from "@/lib/upload-client";
 
 /**
@@ -8,8 +8,12 @@ import { uploadMedia } from "@/lib/upload-client";
  * The first photo is the main one (shown on cards). Value is kept in a hidden
  * input named `name`, one URL per line, so it posts with the rest of the form.
  */
-export default function ImagesField({ name, initial }: { name: string; initial: string[] }) {
+export default function ImagesField({ name, initial, onChange }: { name?: string; initial: string[]; onChange?: (urls: string[]) => void }) {
   const [images, setImages] = useState<string[]>(initial);
+  // Lets a parent (the blog editor) keep its own copy of the list.
+  const report = useRef(onChange);
+  report.current = onChange;
+  useEffect(() => report.current?.(images), [images]);
   const [uploading, setUploading] = useState(0);
   const [error, setError] = useState("");
   const [drag, setDrag] = useState(false);
@@ -50,7 +54,7 @@ export default function ImagesField({ name, initial }: { name: string; initial: 
 
   return (
     <div className="images-field">
-      <input type="hidden" name={name} value={images.join("\n")} />
+      {name && <input type="hidden" name={name} value={images.join("\n")} />}
 
       <div
         className={drag ? "dropzone is-drag" : "dropzone"}

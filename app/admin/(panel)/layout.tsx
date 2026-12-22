@@ -22,10 +22,11 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="nav-group">Catalogue</span>
           <Link href="/admin/products">Products</Link>
           <Link href="/admin/categories">Categories</Link>
+          <span className="nav-group">Website</span>
+          <Link href="/admin/blog">Blog</Link>
           <span className="nav-group">People &amp; offers</span>
           <Link href="/admin/customers">Customers</Link>
           <Link href="/admin/coupons">Discount codes</Link>
-          <span className="nav-group">Website</span>
           <Link href="/admin/storefront">Storefront &amp; banners</Link>
           <a href={FRONTEND_URL} target="_blank" rel="noopener noreferrer">
             View store ↗

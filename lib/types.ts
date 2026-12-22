@@ -35,6 +35,28 @@ export interface SiteSettings {
   banners: Banner[];
 }
 
+export interface PostSection {
+  heading: string;
+  text: string;
+  images: string[];
+}
+
+export interface Post {
+  _id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  cover: string;
+  sections: PostSection[];
+  keywords: string[];
+  published: boolean;
+  publishedAt?: string;
+  createdAt: string;
+  updatedAt?: string;
+  /** In the list only: how many photos the post has. */
+  photos?: number;
+}
+
 export interface Product {
   _id: string;
   name: string;
